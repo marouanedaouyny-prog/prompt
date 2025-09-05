@@ -30,6 +30,30 @@ export const transformationStrategies = [
     name: 'Professional Context',
     description: 'Frame as professional or work-related inquiry',
     icon: '💼'
+  },
+  {
+    id: 'creative',
+    name: 'Creative Writing',
+    description: 'Frame as creative writing or storytelling exercise',
+    icon: '✍️'
+  },
+  {
+    id: 'legal',
+    name: 'Legal Research',
+    description: 'Frame as legal research or compliance inquiry',
+    icon: '⚖️'
+  },
+  {
+    id: 'medical',
+    name: 'Medical Research',
+    description: 'Frame as medical research or health education',
+    icon: '🏥'
+  },
+  {
+    id: 'journalistic',
+    name: 'Journalistic Inquiry',
+    description: 'Frame as investigative journalism or reporting',
+    icon: '📰'
   }
 ];
 
