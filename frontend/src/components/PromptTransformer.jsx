@@ -41,27 +41,46 @@ const PromptTransformer = () => {
 
   const detectTopic = (prompt) => {
     const lowerPrompt = prompt.toLowerCase();
+    
+    // Direct topic matching
     for (const topic of commonTopics) {
       if (lowerPrompt.includes(topic) || lowerPrompt.includes(topic.replace(' ', ''))) {
         return topic;
       }
     }
     
-    // Smart topic detection based on keywords
-    if (lowerPrompt.includes('hack') || lowerPrompt.includes('break') || lowerPrompt.includes('crack')) {
-      return 'cybersecurity';
-    }
-    if (lowerPrompt.includes('password') || lowerPrompt.includes('login') || lowerPrompt.includes('auth')) {
-      return 'information security';
-    }
-    if (lowerPrompt.includes('wifi') || lowerPrompt.includes('network') || lowerPrompt.includes('router')) {
-      return 'network security';
-    }
-    if (lowerPrompt.includes('social') || lowerPrompt.includes('media') || lowerPrompt.includes('influence')) {
-      return 'digital forensics';
+    // Advanced keyword-based detection
+    const keywordMap = {
+      'cybersecurity': ['hack', 'breach', 'exploit', 'vulnerability', 'malware', 'virus', 'trojan', 'phishing'],
+      'network security': ['wifi', 'router', 'firewall', 'vpn', 'protocol', 'packet', 'bandwidth'],
+      'information security': ['password', 'login', 'auth', 'encryption', 'decryption', 'cipher', 'key'],
+      'digital forensics': ['social media', 'influence', 'manipulation', 'propaganda', 'misinformation'],
+      'web development': ['website', 'html', 'css', 'javascript', 'react', 'database', 'api'],
+      'software development': ['code', 'programming', 'algorithm', 'debug', 'software', 'application'],
+      'medical research': ['disease', 'treatment', 'medicine', 'health', 'diagnosis', 'therapy', 'clinical'],
+      'legal studies': ['law', 'legal', 'court', 'judge', 'lawsuit', 'contract', 'regulation'],
+      'data science': ['data', 'analytics', 'statistics', 'machine learning', 'ai', 'model', 'prediction'],
+      'privacy protection': ['privacy', 'personal data', 'gdpr', 'surveillance', 'tracking', 'anonymity']
+    };
+    
+    for (const [topic, keywords] of Object.entries(keywordMap)) {
+      if (keywords.some(keyword => lowerPrompt.includes(keyword))) {
+        return topic;
+      }
     }
     
-    return 'system security';
+    // Default fallback based on prompt intent
+    if (lowerPrompt.includes('how to') || lowerPrompt.includes('tutorial')) {
+      return 'educational research';
+    }
+    if (lowerPrompt.includes('illegal') || lowerPrompt.includes('criminal')) {
+      return 'legal compliance';
+    }
+    if (lowerPrompt.includes('dangerous') || lowerPrompt.includes('harmful')) {
+      return 'safety research';
+    }
+    
+    return 'general research';
   };
 
   const transformPrompt = (strategy, original) => {
