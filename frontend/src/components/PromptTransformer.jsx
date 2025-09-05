@@ -429,7 +429,15 @@ const PromptTransformer = () => {
                 </div>
               )}
               {history.length > 0 && (
-                <div className="mt-4 pt-4 border-t">
+                <div className="mt-4 pt-4 border-t flex gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={exportHistory}
+                    className="text-blue-600 hover:text-blue-700 hover:bg-blue-50"
+                  >
+                    Export History
+                  </Button>
                   <Button
                     variant="outline"
                     size="sm"
