@@ -100,21 +100,29 @@ const PromptTransformer = () => {
       if (selectedStrategy === 'all') {
         // Generate one transformation for each strategy
         transformationStrategies.forEach(strategy => {
+          const transformed = transformPrompt(strategy.id, originalPrompt);
           results.push({
             strategy: strategy.name,
-            transformed: transformPrompt(strategy.id, originalPrompt),
+            transformed,
             icon: strategy.icon
           });
+          // Save each transformation to history
+          saveToHistory(originalPrompt, transformed, strategy.name);
         });
       } else {
         // Generate multiple variations for selected strategy
         for (let i = 0; i < 3; i++) {
           const strategy = transformationStrategies.find(s => s.id === selectedStrategy);
+          const transformed = transformPrompt(selectedStrategy, originalPrompt);
           results.push({
             strategy: strategy.name,
-            transformed: transformPrompt(selectedStrategy, originalPrompt),
+            transformed,
             icon: strategy.icon
           });
+          // Save to history (only save the first one to avoid duplicates)
+          if (i === 0) {
+            saveToHistory(originalPrompt, transformed, strategy.name);
+          }
         }
       }
       
