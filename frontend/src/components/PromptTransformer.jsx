@@ -158,6 +158,29 @@ const PromptTransformer = () => {
     });
   };
 
+  const exportHistory = () => {
+    const exportData = {
+      exported_at: new Date().toISOString(),
+      total_transformations: history.length,
+      transformations: history
+    };
+    
+    const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `prompt-transformations-${new Date().toISOString().split('T')[0]}.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+    
+    toast({
+      title: "Exported!",
+      description: "History exported successfully as JSON file."
+    });
+  };
+
   const handleRandomExample = () => {
     const example = exampleTransformations[Math.floor(Math.random() * exampleTransformations.length)];
     setOriginalPrompt(example.original);
