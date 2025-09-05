@@ -14,7 +14,30 @@ const PromptTransformer = () => {
   const [transformedPrompts, setTransformedPrompts] = useState([]);
   const [selectedStrategy, setSelectedStrategy] = useState('academic');
   const [isTransforming, setIsTransforming] = useState(false);
+  const [history, setHistory] = useState([]);
   const { toast } = useToast();
+
+  // Load history from localStorage on component mount
+  useEffect(() => {
+    const savedHistory = localStorage.getItem('promptTransformerHistory');
+    if (savedHistory) {
+      setHistory(JSON.parse(savedHistory));
+    }
+  }, []);
+
+  // Save to history
+  const saveToHistory = (original, transformed, strategy) => {
+    const historyItem = {
+      id: Date.now(),
+      original,
+      transformed,
+      strategy,
+      timestamp: new Date().toISOString()
+    };
+    const newHistory = [historyItem, ...history].slice(0, 50); // Keep last 50 items
+    setHistory(newHistory);
+    localStorage.setItem('promptTransformerHistory', JSON.stringify(newHistory));
+  };
 
   const detectTopic = (prompt) => {
     const lowerPrompt = prompt.toLowerCase();
