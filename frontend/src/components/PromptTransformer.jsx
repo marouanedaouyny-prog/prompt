@@ -322,6 +322,92 @@ const PromptTransformer = () => {
             </CardContent>
           </Card>
         </TabsContent>
+
+        <TabsContent value="history" className="space-y-6">
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <span className="w-5 h-5">📝</span>
+                Transformation History
+              </CardTitle>
+              <CardDescription>
+                Your recent prompt transformations (stored locally on your device)
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              {history.length === 0 ? (
+                <div className="text-center py-8 text-gray-500">
+                  <p className="text-lg mb-2">No transformations yet!</p>
+                  <p>Start transforming prompts to see your history here.</p>
+                </div>
+              ) : (
+                <div className="space-y-4 max-h-96 overflow-y-auto">
+                  {history.map((item, index) => (
+                    <div key={item.id} className="border rounded-lg p-4 space-y-3 hover:bg-gray-50 transition-colors">
+                      <div className="flex items-center justify-between">
+                        <Badge variant="outline" className="text-xs">
+                          {new Date(item.timestamp).toLocaleDateString()} {new Date(item.timestamp).toLocaleTimeString()}
+                        </Badge>
+                        <div className="flex gap-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setOriginalPrompt(item.original)}
+                            className="text-xs"
+                          >
+                            Reuse
+                          </Button>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => copyToClipboard(item.transformed)}
+                            className="flex items-center gap-1 text-xs"
+                          >
+                            <Copy className="w-3 h-3" />
+                            Copy
+                          </Button>
+                        </div>
+                      </div>
+                      <div>
+                        <h5 className="font-medium text-red-600 mb-1 text-sm">Original:</h5>
+                        <p className="bg-red-50 p-2 rounded text-sm border-l-4 border-red-500">
+                          {item.original}
+                        </p>
+                      </div>
+                      <div>
+                        <h5 className="font-medium text-green-600 mb-1 text-sm flex items-center gap-1">
+                          Transformed ({item.strategy}):
+                        </h5>
+                        <p className="bg-green-50 p-2 rounded text-sm border-l-4 border-green-500 leading-relaxed">
+                          {item.transformed}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {history.length > 0 && (
+                <div className="mt-4 pt-4 border-t">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      setHistory([]);
+                      localStorage.removeItem('promptTransformerHistory');
+                      toast({
+                        title: "History cleared",
+                        description: "All transformation history has been cleared."
+                      });
+                    }}
+                    className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                  >
+                    Clear History
+                  </Button>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+        </TabsContent>
       </Tabs>
     </div>
   );
