@@ -157,7 +157,7 @@ const PromptTransformer = () => {
       </div>
 
       <Tabs defaultValue="transform" className="w-full">
-        <TabsList className="grid grid-cols-2 w-full max-w-md mx-auto">
+        <TabsList className="grid grid-cols-3 w-full max-w-lg mx-auto">
           <TabsTrigger value="transform" className="flex items-center gap-2">
             <Zap className="w-4 h-4" />
             Transform
@@ -165,6 +165,10 @@ const PromptTransformer = () => {
           <TabsTrigger value="examples" className="flex items-center gap-2">
             <Lightbulb className="w-4 h-4" />
             Examples
+          </TabsTrigger>
+          <TabsTrigger value="history" className="flex items-center gap-2">
+            <span className="w-4 h-4">📝</span>
+            History
           </TabsTrigger>
         </TabsList>
 
